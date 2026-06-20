@@ -2,8 +2,14 @@ import TelegramBot from 'node-telegram-bot-api';
 import fetch from 'node-fetch';
 
 const TOKEN = process.env.TELEGRAM_TOKEN;
+const USE_WEBHOOK = !!process.env.USE_WEBHOOK;
 
-const bot = new TelegramBot(TOKEN);
+const bot = new TelegramBot(TOKEN, { polling: !USE_WEBHOOK });
+const botUsername = bot.getMyName();
+
+if (USE_WEBHOOK) {
+  bot.setWebHook(`https://${process.env.PROJECT_NAME}.glitch.me/bot${TOKEN}`);
+}
 
 function searchGithub(query) {
   const searchQuery = query.replace(" ", "+");
@@ -48,8 +54,6 @@ function status(response) {
     return Promise.reject(new Error(response.statusText))
   }
 }
-
-bot.setWebHook(`https://${process.env.PROJECT_NAME}.glitch.me/bot${TOKEN}`);
 
 bot.onText(/\/ping/, message => {
   bot.sendMessage(message.chat.id, 'It\'s stuffy in this server! 😓');
