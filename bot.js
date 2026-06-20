@@ -60,11 +60,11 @@ bot.onText(/\/ping/, message => {
 });
 
 bot.onText(/\/start/, message => {
-  bot.sendMessage(message.chat.id, 'Use @githubbub_bot <query>');
+  bot.sendMessage(message.chat.id, `Use @${botUsername} <query>`);
 });
 
 bot.onText(/\/help/, message => {
-  bot.sendMessage(message.chat.id, 'Use @githubbub_bot <query>');
+  bot.sendMessage(message.chat.id, `Use @${botUsername} <query>`);
 });
 
 bot.on('inline_query', query => {  
