@@ -28,13 +28,15 @@ function searchGithub(query) {
       for (let i = 0; i < size; i++) {
         
         repo = response.items[i];
+
+        const description = repo.description != null ? repo.description.substr(0, 100) : "";
         
         repos.push({
           type: 'article',
           id: repo.id.toString(),
           title: `${repo.full_name} (${repo.stargazers_count} ★)`,
-          description: `${repo.description}\n[Language: ${repo.language}]`,
-          message_text: `${repo.html_url}\n${repo.description}\n[${repo.stargazers_count} ★][${repo.language}]`,
+          description: `${description}\n[Language: ${repo.language}]`,
+          message_text: `${repo.html_url}\n${description}\n[${repo.stargazers_count} ★][${repo.language}]`,
           url: repo.html_url
         });
       }
