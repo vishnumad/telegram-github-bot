@@ -1,5 +1,5 @@
-const TelegramBot = require('node-telegram-bot-api');
-const fetch = require('node-fetch');
+import TelegramBot from 'node-telegram-bot-api';
+import fetch from 'node-fetch';
 
 const TOKEN = process.env.TELEGRAM_TOKEN;
 
@@ -78,4 +78,4 @@ bot.on('inline_query', query => {
 
 bot.URL = `/bot${TOKEN}`;
 
-module.exports = bot;
+export { bot };
