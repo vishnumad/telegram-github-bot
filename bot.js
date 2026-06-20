@@ -5,7 +5,7 @@ const TOKEN = process.env.TELEGRAM_TOKEN;
 const USE_WEBHOOK = !!process.env.USE_WEBHOOK;
 
 const bot = new TelegramBot(TOKEN, { polling: !USE_WEBHOOK });
-const botUsername = bot.getMyName();
+const botUsername = (await bot.getMe()).username;
 
 if (USE_WEBHOOK) {
   bot.setWebHook(`https://${process.env.PROJECT_NAME}.glitch.me/bot${TOKEN}`);
